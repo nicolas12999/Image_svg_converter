@@ -6,6 +6,8 @@ Engine: **vtracer** — native multi-color vectorization with its own layer hier
 
 Color pipeline: ICC profile correction → optional enhancements → RGBA → vtracer.
 
+![Screenshot: original image and SVG preview side by side](assets/screenshot.png)
+
 ---
 
 ## Requirements

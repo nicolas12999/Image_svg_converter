@@ -5,6 +5,8 @@ Convierte imágenes PNG/JPG a SVG con alta fidelidad de color.
 Motor: **vtracer** — vectorización nativa multi-color con jerarquía de capas propia.  
 Pipeline de color: corrección de perfil ICC → mejoras opcionales → RGBA → vtracer.
 
+![Captura: imagen original y vista previa del SVG lado a lado](assets/screenshot.png)
+
 ---
 
 ## Requisitos
