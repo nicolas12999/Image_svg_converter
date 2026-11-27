@@ -78,9 +78,9 @@ Features:
 
 `--mode` | `spline` | `spline`, `polygon`, or `none` |
 
-`--color-precision 1-8` | `6` | Color depth per channel |
+`--color-precision 3-8` | `6` | Color depth per channel |
 
-`--layer-difference 0-256` | `16` | Minimum difference between layers |
+`--layer-difference 0-256` | `8` | Minimum difference between layers. Above ~10 gradients turn into bands (the GUI slider goes up to 10) |
 
 `--filter-speckle 1-32` | `4` | Removes speckles smaller than N px² |
 
@@ -92,7 +92,7 @@ Features:
 
 `--saturation 0.0-2.0` | `1.0` | Pre-vectorization Saturation |
 
-`--sharpness 0.5-2.0` | `1.0` | Pre-vectorization Sharpness |
+`--sharpness 0.5-1.5` | `1.0` | Pre-vectorization Sharpness |
 
 --
 

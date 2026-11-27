@@ -98,7 +98,8 @@ class _Slider(QWidget):
         if silent:
             self._slider.blockSignals(True)
         self._slider.setValue(int(v * self._scale))
-        self._val.setText(self._fmt(v))
+        # Show what the slider kept: out-of-range values are clamped.
+        self._val.setText(self._fmt(self.value()))
         if silent:
             self._slider.blockSignals(False)
 
@@ -208,8 +209,8 @@ class ControlsPanel(QWidget):
 
         layout.addSpacing(4)
 
-        self._sl_color_precision = _Slider(1, 8, 6)
-        self._sl_layer_difference = _Slider(0, 256, 16)
+        self._sl_color_precision = _Slider(3, 8, 6)
+        self._sl_layer_difference = _Slider(0, 10, 8)
         self._sl_filter_speckle = _Slider(1, 32, 4)
         self._sl_corner_threshold = _Slider(0, 180, 60)
         self._sl_length_threshold = _Slider(0, 10, 4, decimals=1)
@@ -232,7 +233,7 @@ class ControlsPanel(QWidget):
 
         self._sl_contrast = _Slider(0.5, 2.0, 1.0, decimals=2)
         self._sl_saturation = _Slider(0.0, 2.0, 1.0, decimals=2)
-        self._sl_sharpness = _Slider(0.5, 2.0, 1.0, decimals=2)
+        self._sl_sharpness = _Slider(0.5, 1.5, 1.0, decimals=2)
 
         for w in (self._sl_contrast, self._sl_saturation, self._sl_sharpness):
             layout.addWidget(w)

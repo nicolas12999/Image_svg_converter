@@ -70,14 +70,14 @@ Características:
 | `--colormode` | `color` | `color` o `binary` |
 | `--hierarchical` | `stacked` | `stacked` (foto) o `cutout` (logo) |
 | `--mode` | `spline` | `spline`, `polygon`, o `none` |
-| `--color-precision 1-8` | `6` | Profundidad de color por canal |
-| `--layer-difference 0-256` | `16` | Diferencia mínima entre capas |
+| `--color-precision 3-8` | `6` | Profundidad de color por canal |
+| `--layer-difference 0-256` | `8` | Diferencia mínima entre capas. Por encima de ~10 los degradados se convierten en bandas (el slider de la interfaz llega a 10) |
 | `--filter-speckle 1-32` | `4` | Elimina manchas menores de N px² |
 | `--corner-threshold 0-180` | `60` | Ángulo para detectar esquinas |
 | `--length-threshold 0-10` | `4.0` | Simplificación de curvas |
 | `--contrast 0.5-2.0` | `1.0` | Contraste pre-vectorización |
 | `--saturation 0.0-2.0` | `1.0` | Saturación pre-vectorización |
-| `--sharpness 0.5-2.0` | `1.0` | Nitidez pre-vectorización |
+| `--sharpness 0.5-1.5` | `1.0` | Nitidez pre-vectorización |
 
 ---
 

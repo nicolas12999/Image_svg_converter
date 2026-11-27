@@ -89,8 +89,8 @@ ejemplos:
     parser.add_argument("--colormode", choices=["color", "binary"], default="color")
     parser.add_argument("--hierarchical", choices=["stacked", "cutout"], default="stacked")
     parser.add_argument("--mode", choices=["spline", "polygon", "none"], default="spline")
-    parser.add_argument("--color-precision", type=int, default=6, metavar="1-8")
-    parser.add_argument("--layer-difference", type=int, default=16, metavar="0-256")
+    parser.add_argument("--color-precision", type=int, default=6, metavar="3-8")
+    parser.add_argument("--layer-difference", type=int, default=8, metavar="0-256")
     parser.add_argument("--filter-speckle", type=int, default=4, metavar="1-32")
     parser.add_argument("--corner-threshold", type=int, default=60, metavar="0-180")
     parser.add_argument("--length-threshold", type=float, default=4.0, metavar="0-10")
@@ -98,7 +98,7 @@ ejemplos:
     # enhancement
     parser.add_argument("--contrast", type=float, default=1.0, metavar="0.5-2.0")
     parser.add_argument("--saturation", type=float, default=1.0, metavar="0.0-2.0")
-    parser.add_argument("--sharpness", type=float, default=1.0, metavar="0.5-2.0")
+    parser.add_argument("--sharpness", type=float, default=1.0, metavar="0.5-1.5")
 
     args = parser.parse_args()
 
@@ -113,14 +113,14 @@ ejemplos:
             colormode=args.colormode,
             hierarchical=args.hierarchical,
             mode=args.mode,
-            color_precision=max(1, min(8, args.color_precision)),
+            color_precision=max(3, min(8, args.color_precision)),
             layer_difference=max(0, min(256, args.layer_difference)),
             filter_speckle=max(1, min(32, args.filter_speckle)),
             corner_threshold=max(0, min(180, args.corner_threshold)),
             length_threshold=max(0.0, min(10.0, args.length_threshold)),
             contrast=max(0.5, min(2.0, args.contrast)),
             saturation=max(0.0, min(2.0, args.saturation)),
-            sharpness=max(0.5, min(2.0, args.sharpness)),
+            sharpness=max(0.5, min(1.5, args.sharpness)),
         )
 
     images = collect_images(args.inputs)
